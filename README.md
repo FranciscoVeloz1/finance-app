@@ -1,5 +1,10 @@
 # finance-app
 
+## Status
+
+- **Stage:** production ready
+- **Audited:** 2026-08-23
+
 SPA de finanzas personales (React 19 + TypeScript + Vite). En local habla con
 el companion [`personal-api`](https://github.com/FranciscoVeloz1/personal-api)
 (`/api/v1/finance` y `/api/v1/auth`). Ese API es un repo aparte (privado).
