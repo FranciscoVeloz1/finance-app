@@ -116,6 +116,22 @@
   padding: var(--space-5) var(--space-4);
 }
 
+/* The native date and select pickers sit at the bottom of the phone screen.
+   The fixed bar would paint over them, so it steps aside while one is open. */
+@media (max-width: 47.99rem) {
+  .shell:has(select:focus, input[type='date']:focus, input[type='time']:focus, input[type='datetime-local']:focus)
+    .bar {
+    visibility: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    scroll-margin-top: 1rem;
+    scroll-margin-bottom: 45vh;
+  }
+}
+
 @media (min-width: 48rem) {
   .shell {
     grid-template-rows: auto auto 1fr;
