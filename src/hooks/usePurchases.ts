@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { createPurchase, deletePurchase, listPurchases, updatePurchase } from '../api/purchases';
+import { clearAccountPurchases, createPurchase, deletePurchase, listPurchases, updatePurchase } from '../api/purchases';
 import type { PurchasePayload } from '../types/finance';
 import { periodKeys } from './usePeriods';
 
@@ -60,6 +60,19 @@ export function useDeletePurchase() {
   return useMutation({
     mutationFn: (purchaseId: string) => {
       return deletePurchase(purchaseId);
+    },
+    onSuccess: () => {
+      return invalidatePurchaseQueries(queryClient);
+    }
+  });
+}
+
+export function useClearAccountPurchases() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (accountId: string) => {
+      return clearAccountPurchases(accountId);
     },
     onSuccess: () => {
       return invalidatePurchaseQueries(queryClient);

@@ -16,3 +16,26 @@ export function isNegativeAmount(value: string): boolean {
 export function absoluteAmount(value: string): string {
   return value.trim().replace(/^-/, '');
 }
+
+function toCents(value: string): number {
+  const negative = value.trim().startsWith('-');
+  const unsigned = value.trim().replace(/^-/, '');
+  const [whole = '0', fraction = ''] = unsigned.split('.');
+  const frac = `${fraction}00`.slice(0, 2);
+  const cents = Number(whole) * 100 + Number(frac);
+
+  return negative ? -cents : cents;
+}
+
+// Sum decimal strings in integer cents so the confirm total does not drift.
+export function sumAmounts(values: readonly string[]): string {
+  const cents = values.reduce((total, value) => {
+    return total + toCents(value);
+  }, 0);
+  const sign = cents < 0 ? '-' : '';
+  const absolute = Math.abs(cents);
+  const whole = Math.floor(absolute / 100);
+  const fraction = String(absolute % 100).padStart(2, '0');
+
+  return `${sign}${whole}.${fraction}`;
+}
