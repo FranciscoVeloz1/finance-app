@@ -1,8 +1,15 @@
 # finance-app
 
-Boilerplate SPA (React 19 + TypeScript + Vite). Sin lógica de negocio.
+SPA mobile-first para llevar el presupuesto por periodos (React 19 + TypeScript + Vite). Consume el módulo `finance` de [`personal-api`](https://github.com/FranciscoVeloz1/personal-api) en `/api/v1/finance`. Inicias sesión con una cuenta que ya existe en `personal-api`; esta app no registra usuarios.
 
-Único endpoint: `GET /api/v1/health/ping` de [`personal-api`](https://github.com/FranciscoVeloz1/personal-api), que se muestra en la página principal.
+## Qué hace
+
+- **Periodos**: crea un periodo con nombre, fechas y presupuesto. Al terminar se archiva solo y deja de aceptar cambios.
+- **Gasto esperado**: fija cuánto esperas gastar. "Lo que queda" es el presupuesto menos la suma de las compras del periodo.
+- **Cuentas**: tarjetas, ahorros, etc., con saldo y límite. Si la suma de saldos supera el presupuesto, aparece un aviso, pero puedes guardar igual.
+- **Categorías**: listas propias, únicas por persona. No se puede borrar una categoría que aún usan compras.
+- **Compras**: cada una pertenece a una cuenta y a una categoría. Al guardar, editar o borrar, "lo que queda" se recalcula en el momento.
+- **Inicio**: muestra el periodo actual con lo que queda y las compras agrupadas por categoría (A a Z, la más reciente primero).
 
 ## Arranque rápido
 
@@ -14,7 +21,7 @@ npm install
 npm run dev
 ```
 
-`VITE_API_BASE_URL` es el origen de la API (`http://localhost:3000`), sin path.
+`VITE_API_BASE_URL` es el origen de la API (`http://localhost:3000`), sin path. El origen de esta app (por defecto `http://localhost:5173`) debe estar en `CORS_ORIGINS` de `personal-api`.
 
 ## Scripts
 
@@ -23,9 +30,11 @@ npm run dev
 npm run build
 npm run typecheck
 npm run lint
-npm test
+npm run preview
 ```
 
-## Deployment (GitHub Pages)
+No hay pruebas unitarias ni end-to-end en este proyecto. Las verificaciones son `typecheck` y `lint`.
 
-Un push a `main` ejecuta `.github/workflows/deploy.yml` (lint, typecheck, test, build) y despliega `dist/` a Pages. La URL de la API en producción va en el secret `VITE_API_BASE_URL` (sin barra final). En `personal-api`, añade el origen de Pages a `CORS_ORIGINS`.
+## Despliegue (GitHub Pages)
+
+Un push a `main` ejecuta `.github/workflows/deploy.yml` (lint, typecheck, build) y publica `dist/` en Pages. La URL de la API en producción va en el secret `VITE_API_BASE_URL` (sin barra final). En `personal-api`, añade el origen de Pages a `CORS_ORIGINS`.

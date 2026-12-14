@@ -1,0 +1,103 @@
+.box {
+  display: grid;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.figureBox {
+  background: var(--actual);
+}
+
+.noteBox {
+  background: var(--box);
+}
+
+.overspentBox {
+  background-color: var(--box);
+  background-image: var(--hatch);
+}
+
+.legend {
+  padding: var(--space-2) var(--space-4) 0;
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.figure,
+.figureLong,
+.overspent,
+.note {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+  text-align: right;
+}
+
+.figure,
+.figureLong {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.figure {
+  font-size: 4rem;
+}
+
+.figureLong {
+  font-size: 3rem;
+}
+
+.overspent {
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--alert);
+}
+
+.note {
+  font-size: var(--text-body);
+  color: var(--ink-2);
+}
+
+.setLink {
+  justify-self: end;
+  margin: 0 var(--space-4) var(--space-4);
+  font-weight: 700;
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--ink);
+}
+
+.segment {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--box);
+}
+
+.segment + .segment {
+  border-left: 2px solid var(--ink);
+}
+
+.planSegment {
+  background: var(--plan);
+}
+
+.segmentLabel {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.segmentValue {
+  font-size: var(--text-title);
+  font-weight: 600;
+  text-align: right;
+}

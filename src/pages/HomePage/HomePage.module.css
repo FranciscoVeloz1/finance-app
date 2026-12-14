@@ -1,0 +1,63 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.status {
+  color: var(--ink-2);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-title);
+}
+
+.range {
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+.empty {
+  padding: var(--space-5) var(--space-4);
+  border: 1.5px dashed var(--ink-3);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+}
+
+.byAccount {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--line);
+  font-size: var(--text-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.allPeriods {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+}

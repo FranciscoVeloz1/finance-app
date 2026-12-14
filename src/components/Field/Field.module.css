@@ -1,0 +1,20 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.error {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--alert);
+}

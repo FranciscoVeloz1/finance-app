@@ -1,0 +1,36 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0 var(--space-2);
+  background: var(--box);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.current {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-ink);
+}
+
+.open {
+  background: var(--head);
+}
+
+.closed {
+  background: var(--ground);
+  color: var(--ink-2);
+}
+
+.new {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+}

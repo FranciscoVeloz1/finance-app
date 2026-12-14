@@ -1,19 +1,30 @@
-import { useEffect, useState } from 'react';
-import { getPing } from './api/health';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AppShell } from './components/AppShell';
+import { RequireSession } from './components/RequireSession';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { HomePage } from './pages/HomePage';
+import { PeriodEditorPage } from './pages/PeriodEditorPage';
+import { PeriodsPage } from './pages/PeriodsPage';
+import { SignInPage } from './pages/SignInPage';
 
 export function App() {
-  const [status, setStatus] = useState('loading...');
-
-  useEffect(() => {
-    getPing()
-      .then((res) => setStatus(res.status))
-      .catch((err: unknown) => setStatus(`error: ${err instanceof Error ? err.message : String(err)}`));
-  }, []);
-
   return (
-    <main>
-      <h1>finance-app</h1>
-      <p>API: {status}</p>
-    </main>
+    <Routes>
+      <Route path="/sign-in" element={<SignInPage />} />
+      <Route
+        element={
+          <RequireSession>
+            <AppShell />
+          </RequireSession>
+        }
+      >
+        <Route index element={<HomePage />} />
+        <Route path="periods" element={<PeriodsPage />} />
+        <Route path="periods/new" element={<PeriodEditorPage />} />
+        <Route path="periods/:periodId" element={<PeriodEditorPage />} />
+        <Route path="categories" element={<CategoriesPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

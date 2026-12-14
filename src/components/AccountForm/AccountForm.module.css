@@ -1,0 +1,24 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--ground);
+  border-block: var(--hair);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+}
+
+.amount {
+  font-size: var(--text-strong);
+  font-weight: 600;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-2);
+}

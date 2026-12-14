@@ -1,0 +1,14 @@
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.status,
+.hint {
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+.hint a {
+  font-weight: 700;
+}

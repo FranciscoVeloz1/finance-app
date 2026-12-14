@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T11:45:00-06:00",
+  "title": "Design System: Finance App",
+  "extensions": {
+    "colorMeta": {
+      "statement-band": { "role": "primary", "displayName": "Statement Band Teal", "canonical": "#0f4c47", "tonalRamp": ["#041a18", "#072d2a", "#0b3b37", "#0f4c47", "#2f6e68", "#5d908b", "#97b8b4", "#d3e2e0"] },
+      "plan-peach": { "role": "secondary", "displayName": "Plan Peach", "canonical": "#f6d9b8", "tonalRamp": ["#4a3418", "#7a5629", "#a67a43", "#cc9f6d", "#e5bc8c", "#f6d9b8", "#fae8d2", "#fdf5ea"] },
+      "actual-sky": { "role": "secondary", "displayName": "Actual Sky", "canonical": "#cfe0f7", "tonalRamp": ["#17304f", "#2a5084", "#4678b8", "#78a2da", "#a5c3ea", "#cfe0f7", "#e3edfa", "#f3f7fd"] },
+      "head-sage": { "role": "secondary", "displayName": "Head Sage", "canonical": "#d8e8cb", "tonalRamp": ["#26391a", "#42603a", "#668a55", "#8fb07d", "#b3cfa2", "#d8e8cb", "#e8f1df", "#f5f9f1"] },
+      "alert-brick": { "role": "alert", "displayName": "Brick", "canonical": "#a32d1e", "tonalRamp": ["#33100a", "#5e1b11", "#842416", "#a32d1e", "#c05a4a", "#d58b7e", "#e8bdb5", "#f6e3df"] },
+      "bond-paper": { "role": "neutral", "displayName": "Bond Paper", "canonical": "#f3f4f0", "tonalRamp": ["#15171a", "#3a3f45", "#565c63", "#8a8f86", "#c9ccc4", "#e1e3dc", "#f3f4f0", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#15171a", "tonalRamp": ["#15171a", "#3a3f45", "#565c63", "#7d838a", "#a3a8ad", "#c9ccc4", "#e1e3dc", "#f3f4f0"] },
+      "ribbon-blue": { "role": "tertiary", "displayName": "Ribbon Blue", "canonical": "#1f5fbf", "tonalRamp": ["#0b2149", "#133b7a", "#1f5fbf", "#4a7fcf", "#78a0de", "#a5c0ea", "#cfdef5", "#eaf1fa"] },
+      "ribbon-violet": { "role": "tertiary", "displayName": "Ribbon Violet", "canonical": "#7a3e9d", "tonalRamp": ["#2a1535", "#4d2764", "#7a3e9d", "#9966b6", "#b48fca", "#cdb4dc", "#e4d6ec", "#f4eef7"] },
+      "ribbon-ochre": { "role": "tertiary", "displayName": "Ribbon Ochre", "canonical": "#8a5a00", "tonalRamp": ["#2e1e00", "#5a3b00", "#8a5a00", "#ad7d26", "#c9a05c", "#ddc18f", "#eddcbd", "#f8f0e2"] },
+      "ribbon-green": { "role": "tertiary", "displayName": "Ribbon Green", "canonical": "#1f7a5c", "tonalRamp": ["#0a2a20", "#124d3a", "#1f7a5c", "#4a9a80", "#78b6a1", "#a5cfc1", "#cfe4dc", "#eaf4f0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The remaining amount only (4rem, 3rem for long values). Token --text-display (3.5rem) is declared but unused." },
+      "title": { "displayName": "Title", "purpose": "Page titles, segment values, overspend line." },
+      "strong": { "displayName": "Strong", "purpose": "Account names, list item names, cost cells, brand." },
+      "body": { "displayName": "Body", "purpose": "Default text." },
+      "caption": { "displayName": "Caption", "purpose": "Meta, ranges, comments, notice text." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked table heads, legends, tags, field labels." }
+    },
+    "shadows": [
+      { "name": "new-row-rules", "value": "inset 0 2px 0 #15171a, inset 0 -2px 0 #15171a", "purpose": "Ink rules above and below the newest purchase row; a mark, not depth." },
+      { "name": "invalid-ring", "value": "inset 0 0 0 1px #a32d1e", "purpose": "Second ring on invalid inputs." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All state transitions (120ms) and the new-row slide-in (260ms)." }
+    ],
+    "breakpoints": [
+      { "name": "table-category", "value": "30rem" },
+      { "name": "desktop-shell", "value": "48rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled band-teal action; used for Add purchase and form submit.",
+      "html": "<button class=\"ds-btn-primary\">Add purchase</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0 1rem; background:#0f4c47; border:1.5px solid #0f4c47; border-radius:2px; color:#f3f4f0; font-family:'Barlow Semi Condensed',system-ui,sans-serif; font-weight:700; letter-spacing:0.02em; line-height:1; cursor:pointer; transition:background-color 120ms cubic-bezier(0.23,1,0.32,1), transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background:#0b3b37; } .ds-btn-primary:active { transform:translateY(1px); } .ds-btn-primary:focus-visible { outline:3px solid #0f4c47; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White ink-outlined button for non-primary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0 1rem; background:#fff; border:1.5px solid #15171a; border-radius:2px; color:#15171a; font-family:'Barlow Semi Condensed',system-ui,sans-serif; font-weight:700; letter-spacing:0.02em; line-height:1; cursor:pointer; transition:background-color 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { background:#d8e8cb; } .ds-btn-secondary:focus-visible { outline:3px solid #0f4c47; outline-offset:2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Small-caps label over a white boxed input.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Amount</span><input class=\"ds-input\" value=\"249.00\"></label>",
+      "css": ".ds-field { display:grid; gap:0.25rem; font-family:'Barlow Semi Condensed',system-ui,sans-serif; } .ds-field-label { font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#3a3f45; } .ds-input { width:100%; min-height:3rem; padding:0 0.75rem; background:#fff; border:1.5px solid #15171a; border-radius:2px; font:inherit; font-size:1.0625rem; color:#15171a; } .ds-input:focus-visible { outline:3px solid #0f4c47; outline-offset:2px; }"
+    },
+    {
+      "name": "Remaining Box",
+      "kind": "custom",
+      "refersTo": "remaining-figure",
+      "description": "The heavy-ruled box: legend, display-size remaining figure on sky, budget and expected segments beneath.",
+      "html": "<div class=\"ds-remaining\"><div class=\"ds-rem-top\"><div class=\"ds-rem-legend\">What remains</div><div class=\"ds-rem-figure\">$4,820</div></div><div class=\"ds-rem-segs\"><div class=\"ds-rem-seg\"><span class=\"ds-rem-label\">Budget</span><span class=\"ds-rem-value\">$12,000</span></div><div class=\"ds-rem-seg ds-rem-plan\"><span class=\"ds-rem-label\">Expected</span><span class=\"ds-rem-value\">$7,180</span></div></div></div>",
+      "css": ".ds-remaining { display:grid; border:2px solid #15171a; border-radius:2px; overflow:hidden; font-family:'Barlow Semi Condensed',system-ui,sans-serif; color:#15171a; font-variant-numeric:tabular-nums; } .ds-rem-top { background:#cfe0f7; } .ds-rem-legend { padding:0.5rem 1rem 0; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#3a3f45; } .ds-rem-figure { padding:0.25rem 1rem 1rem; text-align:right; font-size:4rem; font-weight:700; line-height:1; letter-spacing:-0.01em; } .ds-rem-segs { display:grid; grid-template-columns:1fr 1fr; border-top:2px solid #15171a; } .ds-rem-seg { display:grid; gap:2px; padding:0.75rem 1rem; background:#fff; } .ds-rem-seg + .ds-rem-seg { border-left:2px solid #15171a; } .ds-rem-plan { background:#f6d9b8; } .ds-rem-label { font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#3a3f45; } .ds-rem-value { font-size:1.5rem; font-weight:600; text-align:right; }"
+    },
+    {
+      "name": "Account Table Module",
+      "kind": "card",
+      "refersTo": "account-plate",
+      "description": "Ribbon plate, sage header row, itemized rows with the newest row marked by ink rules and an ink New tag.",
+      "html": "<div class=\"ds-acct\"><div class=\"ds-plate\">Debito</div><table class=\"ds-table\"><thead><tr><th>Item</th><th class=\"ds-r\">Cost</th></tr></thead><tbody><tr class=\"ds-new\"><td>Tortillas <span class=\"ds-tag-new\">New</span></td><td class=\"ds-r\">$48.00</td></tr><tr><td>Renta</td><td class=\"ds-r\">$3,500.00</td></tr></tbody></table></div>",
+      "css": ".ds-acct { background:#fff; border:1.5px solid #15171a; border-radius:2px; overflow:hidden; font-family:'Barlow Semi Condensed',system-ui,sans-serif; color:#15171a; font-variant-numeric:tabular-nums; } .ds-plate { padding:0.5rem 1rem; min-height:2.75rem; display:flex; align-items:center; background:#1f5fbf; color:#fff; font-size:1.25rem; font-weight:600; } .ds-table { width:100%; border-collapse:collapse; } .ds-table th { padding:0.25rem 1rem; background:#d8e8cb; border-bottom:1.5px solid #15171a; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-align:left; text-transform:uppercase; } .ds-table td { padding:0.75rem 1rem; border-bottom:1px solid #c9ccc4; font-size:1.0625rem; font-weight:600; } .ds-table tr:last-child td { border-bottom:0; } .ds-r { text-align:right !important; } .ds-new td { box-shadow:inset 0 2px 0 #15171a, inset 0 -2px 0 #15171a; } .ds-tag-new { display:inline-flex; align-items:center; min-height:1.5rem; padding:0 0.5rem; background:#15171a; border:1.5px solid #15171a; border-radius:2px; color:#f3f4f0; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice-label",
+      "description": "Ink label cell plus text cell; the overspend variant uses brick label and hatch.",
+      "html": "<div class=\"ds-notice\"><span class=\"ds-notice-label\">Notice</span><span class=\"ds-notice-text\">Allocations exceed the budget.</span></div>",
+      "css": ".ds-notice { display:grid; grid-template-columns:auto 1fr; border:1.5px solid #15171a; border-radius:2px; background:#fff; font-family:'Barlow Semi Condensed',system-ui,sans-serif; } .ds-notice-label { display:flex; align-items:center; padding:0.5rem 0.75rem; background:#15171a; color:#f3f4f0; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; } .ds-notice-text { padding:0.5rem 0.75rem; background:#fbebc5; color:#15171a; font-size:0.875rem; font-weight:500; }"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag-current",
+      "description": "Small-caps status tags: Current, Open, Closed, New.",
+      "html": "<span class=\"ds-tag ds-tag-current\">Current</span> <span class=\"ds-tag ds-tag-open\">Open</span>",
+      "css": ".ds-tag { display:inline-flex; align-items:center; min-height:1.5rem; padding:0 0.5rem; background:#fff; border:1.5px solid #15171a; border-radius:2px; font-family:'Barlow Semi Condensed',system-ui,sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; line-height:1; text-transform:uppercase; white-space:nowrap; } .ds-tag-current { background:#0f4c47; border-color:#0f4c47; color:#f3f4f0; } .ds-tag-open { background:#d8e8cb; }"
+    },
+    {
+      "name": "Bottom Bar Nav",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Fixed bottom bar: Periods and Categories links plus primary Add purchase.",
+      "html": "<nav class=\"ds-bar\"><a class=\"ds-nav ds-nav-active\" href=\"#\">Periods</a><a class=\"ds-nav\" href=\"#\">Categories</a><button class=\"ds-add\">Add purchase</button></nav>",
+      "css": ".ds-bar { display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:0.5rem; align-items:center; min-height:4rem; padding:0.5rem 0.75rem; background:#fff; border-top:2px solid #15171a; font-family:'Barlow Semi Condensed',system-ui,sans-serif; } .ds-nav { display:flex; align-items:center; justify-content:center; min-height:2.75rem; border:1.5px solid transparent; border-radius:2px; color:#3a3f45; font-weight:600; text-decoration:none; } .ds-nav:hover { background:#f3f4f0; } .ds-nav-active { background:#d8e8cb; border-color:#15171a; color:#15171a; font-weight:700; } .ds-add { min-height:3rem; background:#0f4c47; border:1.5px solid #0f4c47; border-radius:2px; color:#f3f4f0; font:inherit; font-weight:700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Monthly Statement",
+    "overview": "Each period is a printed statement, like a Mexican utility bill or card statement. One number, what remains, sits in a heavy-ruled box. Everything else is an itemized table beneath it. Cool bond paper, near-black ink, hard rules, and pale tints that say what a number is.",
+    "keyCharacteristics": [
+      "Ink rules (1.5px, 2px for the boxed figure and bottom bar) do the structural work that shadows do elsewhere.",
+      "Color is role, not decoration: peach = expected, sky = actual, sage = table header, deep teal = chrome.",
+      "Each account owns one saturated ribbon on its name plate.",
+      "Overspend is hatch plus words, never color alone.",
+      "Mobile first at 390px, centered 44rem measure on wide screens."
+    ],
+    "rules": [
+      { "name": "The Role Tint Rule", "body": "A tint names what a number is: peach is expected, sky is actual, sage is a header. A tint is never used as ornament or to mark newness.", "section": "colors" },
+      { "name": "The Brick Reserve Rule", "body": "Brick (#a32d1e) appears only for overspend, destructive actions, and error states. It is never an account ribbon.", "section": "colors" },
+      { "name": "The Hatch Plus Words Rule", "body": "Overspend is a 135deg brick hatch (22% alpha, 5px stripes) together with the words \"Overspent by\"; status is never color alone.", "section": "colors" },
+      { "name": "The One Display Figure Rule", "body": "The remaining amount is the only display-size figure anywhere. Every other number is Strong or smaller.", "section": "typography" },
+      { "name": "The Rules Not Shadows Rule", "body": "Separation comes from 1.5px ink borders and 1px soft rules. Do not add drop shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do separate regions with ink rules (1.5px, 2px for the remaining box and bottom bar).",
+      "Do use the role tints by meaning: peach expected, sky actual, sage headers.",
+      "Do pair every overspend state with the hatch and the words \"Overspent by\".",
+      "Do keep touch targets at least 2.75rem and controls at 3rem.",
+      "Do give each account one ribbon from the four-color rota and keep account modules identical."
+    ],
+    "donts": [
+      "Don't introduce a second type family or a second display-size figure.",
+      "Don't use brick for anything but overspend, destructive actions, and errors.",
+      "Don't mark newness with a color tint; use ink rules plus the ink New tag.",
+      "Don't add drop shadows or radii above 2px.",
+      "Don't rely on color alone for status."
+    ]
+  }
+}
