@@ -1,0 +1,36 @@
+.page {
+  min-height: 100dvh;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--band);
+  color: var(--band-ink);
+}
+
+.brand {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  font-size: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.main {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  padding: 3.5rem var(--space-4) var(--space-6);
+}
+
+.hint {
+  color: var(--ink-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}

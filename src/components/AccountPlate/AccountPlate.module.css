@@ -1,0 +1,33 @@
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  color: var(--box);
+  font-weight: 600;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+
+.ribbon0 {
+  background: var(--ribbon-0);
+}
+
+.ribbon1 {
+  background: var(--ribbon-1);
+}
+
+.ribbon2 {
+  background: var(--ribbon-2);
+}
+
+.ribbon3 {
+  background: var(--ribbon-3);
+}

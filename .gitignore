@@ -12,10 +12,10 @@ dist
 dist-ssr
 *.local
 .env
-test-results
-playwright-report
-playwright/.cache
-
+# Impeccable generated artifacts (config, briefs, and design.json stay committed)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

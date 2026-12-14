@@ -1,307 +1,167 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import type { BudgetGroupId, Category } from '../../types/finance';
-import { classNames } from '../../utils/classNames';
-import { BUDGET_GROUP_LABEL } from '../../utils/labels';
-import { useToast } from '../../hooks/useToast';
-import { PlainBadge } from '../../components/finance/StatusBadge';
-import { EmptyState } from '../../components/feedback/EmptyState';
-import { Button } from '../../components/forms/Button';
-import { ConfirmDialog } from '../../components/forms/ConfirmDialog';
-import { Dialog } from '../../components/forms/Dialog';
-import { Field } from '../../components/forms/Field';
-import { RowMenu } from '../../components/forms/RowMenu';
-import { PageHeader } from '../../components/layout/PageHeader';
-import { ChevronLeftIcon, PlusIcon } from '../../components/icons';
-import { PLACEHOLDER_CATEGORIES } from '../../data/placeholder';
+import { Button } from '../../components/Button';
+import { CategoryForm } from '../../components/CategoryForm';
+import { Notice } from '../../components/Notice';
+import { Panel } from '../../components/Panel';
+import {
+  useCategories,
+  useCreateCategory,
+  useDeleteCategory,
+  useRenameCategory
+} from '../../hooks/useCategories';
+import { describeRequestError } from '../../utils/describeRequestError';
 import styles from './CategoriesPage.module.css';
 
-const GROUPS = Object.entries(BUDGET_GROUP_LABEL).map(([id, label]) => {
-  return { id: id as BudgetGroupId, label };
-});
-
 export function CategoriesPage() {
-  const { notify } = useToast();
-  const [categories, setCategories] = useState<Category[]>(PLACEHOLDER_CATEGORIES);
-  const [groupFilter, setGroupFilter] = useState<BudgetGroupId | 'all'>('all');
-  const [editing, setEditing] = useState<Category | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
-  const [draftLabel, setDraftLabel] = useState('');
-  const [draftGroup, setDraftGroup] = useState<BudgetGroupId>('extras');
-  const [pending, setPending] = useState<Category | null>(null);
+  const categoriesQuery = useCategories();
+  const createMutation = useCreateCategory();
+  const renameMutation = useRenameCategory();
+  const deleteMutation = useDeleteCategory();
 
-  const visibleGroups = groupFilter === 'all' ? GROUPS : GROUPS.filter((group) => {
-    return group.id === groupFilter;
-  });
+  const [addFormKey, setAddFormKey] = useState(0);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [confirmingDeleteId, setConfirmingDeleteId] = useState<string | null>(null);
 
-  const inactive = categories.filter((category) => {
-    return !category.active;
-  });
-
-  const openForm = (category: Category | null) => {
-    setEditing(category);
-    setDraftLabel(category?.label ?? '');
-    setDraftGroup(category?.group ?? 'extras');
-    setFormOpen(true);
-  };
-
-  const renderRow = (category: Category) => {
-    return (
-      <li
-        key={category.id}
-        className={classNames(styles.row, !category.active && styles.inactiveRow)}
-      >
-        <div className={styles.text}>
-          <span className={styles.label}>
-            {category.label}
-            {category.custom ? <PlainBadge tone="custom">Personalizada</PlainBadge> : null}
-            {category.active ? null : <PlainBadge tone="muted">Inactiva</PlainBadge>}
-          </span>
-          <span className={styles.meta}>
-            {GROUPS.find((group) => {
-              return group.id === category.group;
-            })?.label ?? category.group}
-            {category.usageCount === undefined ? '' : ` · ${String(category.usageCount)} usos`}
-          </span>
-        </div>
-
-        <RowMenu
-          label={category.label}
-          actions={[
-            {
-              id: 'edit',
-              label: 'Editar',
-              onSelect: () => {
-                openForm(category);
-              },
-            },
-            ...(category.active
-              ? [
-                  {
-                    id: 'deactivate',
-                    label: 'Desactivar',
-                    onSelect: () => {
-                      setPending(category);
-                    },
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </li>
-    );
-  };
+  const categories = categoriesQuery.data ?? [];
+  const mutationError = createMutation.error ?? renameMutation.error ?? deleteMutation.error;
 
   return (
     <div className={styles.page}>
-      <PageHeader
-        breadcrumb={
-          <Link className={styles.back} to="/configuracion">
-            <ChevronLeftIcon size={16} />
-            Configuración
-          </Link>
-        }
-        title="Categorías"
-        description="Agrupan tus movimientos dentro de cada presupuesto."
-        actions={
-          <Button
-            icon={<PlusIcon size={16} />}
-            onClick={() => {
-              openForm(null);
-            }}
-          >
-            Agregar categoría
-          </Button>
-        }
-      />
+      <header className={styles.head}>
+        <h1 className={styles.title}>Categories</h1>
+        <p className={styles.intro}>Group purchases by what they are for, such as Groceries or Rent.</p>
+      </header>
 
-      <div className={styles.filter}>
-        <label className={styles.filterLabel} htmlFor="group-filter">
-          Grupo
-        </label>
-        <select
-          className="control"
-          id="group-filter"
-          value={groupFilter}
-          onChange={(event) => {
-            setGroupFilter(event.target.value as BudgetGroupId | 'all');
-          }}
-        >
-          <option value="all">Todos</option>
-          {GROUPS.map((group) => {
-            return (
-              <option key={group.id} value={group.id}>
-                {group.label}
-              </option>
-            );
-          })}
-        </select>
-      </div>
-
-      {visibleGroups.map((group) => {
-        const groupCategories = categories.filter((category) => {
-          return category.group === group.id && category.active;
-        });
-
-        return (
-          <section key={group.id} className={styles.group} aria-labelledby={`group-${group.id}`}>
-            <h2 className={styles.groupTitle} id={`group-${group.id}`}>
-              {group.label}
-            </h2>
-
-            {groupCategories.length === 0 ? (
-              <EmptyState
-                compact
-                title={`Sin categorías en ${group.label}`}
-                description="Agrega una para clasificar los movimientos de este grupo."
-                action={
-                  <Button
-                    variant="secondary"
-                    icon={<PlusIcon size={16} />}
-                    onClick={() => {
-                      openForm(null);
-                    }}
-                  >
-                    Agregar categoría
-                  </Button>
-                }
-              />
-            ) : (
-              <ul className={styles.list}>{groupCategories.map(renderRow)}</ul>
-            )}
-          </section>
-        );
-      })}
-
-      {inactive.length === 0 ? null : (
-        <details className={styles.inactiveSection}>
-          <summary className={styles.summary}>Categorías inactivas ({inactive.length})</summary>
-          <ul className={styles.list}>{inactive.map(renderRow)}</ul>
-        </details>
-      )}
-
-      <Dialog
-        open={formOpen}
-        title={editing === null ? 'Agregar categoría' : `Editar ${editing.label}`}
-        onClose={() => {
-          setFormOpen(false);
-        }}
-        footer={
-          <>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setFormOpen(false);
-              }}
-            >
-              Cancelar
-            </Button>
-            <Button type="submit" form="category-form">
-              Guardar
-            </Button>
-          </>
-        }
-      >
-        <form
-          id="category-form"
-          className={styles.form}
-          onSubmit={(event) => {
-            event.preventDefault();
-
-            if (draftLabel.trim() === '') {
-              return;
-            }
-
-            setCategories((current) => {
-              if (editing === null) {
-                return [
-                  ...current,
-                  {
-                    id: `cat-${String(Date.now())}`,
-                    label: draftLabel,
-                    group: draftGroup,
-                    custom: true,
-                    active: true,
-                  },
-                ];
+      <Panel id="add-category" title="Add a category">
+        <CategoryForm
+          key={addFormKey}
+          id="new-category"
+          initialName=""
+          submitLabel="Add category"
+          isSaving={createMutation.isPending}
+          onCancel={undefined}
+          onSubmit={(values) => {
+            createMutation.mutate(values, {
+              onSuccess: () => {
+                setAddFormKey((current) => {
+                  return current + 1;
+                });
               }
-
-              return current.map((category) => {
-                return category.id === editing.id
-                  ? { ...category, label: draftLabel, group: draftGroup }
-                  : category;
-              });
             });
-
-            setFormOpen(false);
-            notify('success', editing === null ? 'Categoría agregada.' : 'Categoría actualizada.');
           }}
-        >
-          <Field label="Nombre" required>
-            {({ id }) => {
+        />
+      </Panel>
+
+      {mutationError ? (
+        <Notice tone="error" label="Error" role="alert">
+          {describeRequestError(mutationError, 'Could not save the category. Try again.')}
+        </Notice>
+      ) : null}
+
+      <Panel id="category-list" title="Your categories" hideTitle>
+        {categoriesQuery.isPending && (
+          <p role="status" className={styles.status}>
+            Loading categories…
+          </p>
+        )}
+
+        {categoriesQuery.isError && (
+          <Notice tone="error" label="Error" role="alert">
+            {describeRequestError(categoriesQuery.error, 'Could not load categories. Try again.')}
+          </Notice>
+        )}
+
+        {categoriesQuery.isSuccess && categories.length === 0 && (
+          <p className={styles.empty}>No categories yet. Add the first one above.</p>
+        )}
+
+        {categories.length > 0 && (
+          <ul className={styles.list}>
+            {categories.map((category) => {
               return (
-                <input
-                  className="control"
-                  id={id}
-                  value={draftLabel}
-                  onChange={(event) => {
-                    setDraftLabel(event.target.value);
-                  }}
-                />
+                <li key={category.id} className={styles.item}>
+                  {editingId === category.id ? (
+                    <CategoryForm
+                      id={`category-${category.id}`}
+                      initialName={category.categoryName}
+                      submitLabel="Save name"
+                      isSaving={renameMutation.isPending}
+                      onSubmit={(values) => {
+                        renameMutation.mutate(
+                          { categoryId: category.id, values },
+                          {
+                            onSuccess: () => {
+                              setEditingId(null);
+                            }
+                          }
+                        );
+                      }}
+                      onCancel={() => {
+                        setEditingId(null);
+                      }}
+                    />
+                  ) : (
+                    <div className={styles.row}>
+                      <span className={styles.name}>{category.categoryName}</span>
+                      <div className={styles.actions}>
+                        <Button
+                          variant="text"
+                          onClick={() => {
+                            setConfirmingDeleteId(null);
+                            setEditingId(category.id);
+                          }}
+                        >
+                          Rename
+                        </Button>
+                        <Button
+                          variant="text"
+                          onClick={() => {
+                            setEditingId(null);
+                            setConfirmingDeleteId(category.id);
+                          }}
+                        >
+                          Delete
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {confirmingDeleteId === category.id && (
+                    <div className={styles.confirm}>
+                      <Notice tone="alert" label="Confirm" role="alert">
+                        Delete “{category.categoryName}”? A category that purchases still use cannot be deleted.
+                      </Notice>
+                      <div className={styles.confirmActions}>
+                        <Button
+                          variant="danger"
+                          disabled={deleteMutation.isPending}
+                          onClick={() => {
+                            deleteMutation.mutate(category.id, {
+                              onSuccess: () => {
+                                setConfirmingDeleteId(null);
+                              }
+                            });
+                          }}
+                        >
+                          {deleteMutation.isPending ? 'Deleting…' : 'Delete category'}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            setConfirmingDeleteId(null);
+                          }}
+                        >
+                          Keep category
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </li>
               );
-            }}
-          </Field>
-
-          <Field label="Grupo padre" required>
-            {({ id }) => {
-              return (
-                <select
-                  className="control"
-                  id={id}
-                  value={draftGroup}
-                  onChange={(event) => {
-                    setDraftGroup(event.target.value as BudgetGroupId);
-                  }}
-                >
-                  {GROUPS.map((group) => {
-                    return (
-                      <option key={group.id} value={group.id}>
-                        {group.label}
-                      </option>
-                    );
-                  })}
-                </select>
-              );
-            }}
-          </Field>
-        </form>
-      </Dialog>
-
-      <ConfirmDialog
-        open={pending !== null}
-        title="Desactivar categoría"
-        description="Dejará de aparecer al crear movimientos nuevos, pero los periodos que ya la usan la seguirán mostrando con su etiqueta histórica."
-        confirmLabel="Desactivar"
-        onClose={() => {
-          setPending(null);
-        }}
-        onConfirm={() => {
-          const target = pending;
-          setPending(null);
-
-          if (target === null) {
-            return;
-          }
-
-          setCategories((current) => {
-            return current.map((category) => {
-              return category.id === target.id ? { ...category, active: false } : category;
-            });
-          });
-
-          notify('success', 'Categoría desactivada.');
-        }}
-      />
+            })}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }

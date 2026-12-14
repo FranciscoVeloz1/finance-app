@@ -1,18 +1,19 @@
 # finance-app
 
-## Status
+SPA mobile-first para llevar el presupuesto por periodos (React 19 + TypeScript + Vite). Consume el módulo `finance` de [`personal-api`](https://github.com/FranciscoVeloz1/personal-api) en `/api/v1/finance`. Inicias sesión con una cuenta que ya existe en `personal-api`; esta app no registra usuarios.
 
-- **Stage:** production ready
-- **Audited:** 2026-08-23
+## Qué hace
 
-SPA de finanzas personales (React 19 + TypeScript + Vite). En local habla con
-el companion [`personal-api`](https://github.com/FranciscoVeloz1/personal-api)
-(`/api/v1/finance` y `/api/v1/auth`). Ese API es un repo aparte (privado).
+- **Periodos**: crea un periodo con nombre, fechas y presupuesto. Al terminar se archiva solo y deja de aceptar cambios.
+- **Gasto esperado**: fija cuánto esperas gastar. "Lo que queda" es el presupuesto menos la suma de las compras del periodo.
+- **Cuentas**: tarjetas, ahorros, etc., con saldo y límite. Si la suma de saldos supera el presupuesto, aparece un aviso, pero puedes guardar igual.
+- **Categorías**: listas propias, únicas por persona. No se puede borrar una categoría que aún usan compras.
+- **Compras**: cada una pertenece a una cuenta y a una categoría. Al guardar, editar o borrar, "lo que queda" se recalcula en el momento.
+- **Inicio**: muestra el periodo actual con lo que queda y las compras agrupadas por categoría (A a Z, la más reciente primero).
 
 ## Arranque rápido
 
-Arranca `personal-api` en `:3000` (PostgreSQL, migraciones y seed de usuarios
-de prueba). Luego, en este repo:
+Arranca `personal-api` en `:3000`. Luego, en este repo:
 
 ```powershell
 Copy-Item .env.example .env
@@ -20,7 +21,7 @@ npm install
 npm run dev
 ```
 
-`VITE_API_BASE_URL` es el origen de la API (`http://localhost:3000`), sin path.
+`VITE_API_BASE_URL` es el origen de la API (`http://localhost:3000`), sin path. El origen de esta app (por defecto `http://localhost:5173`) debe estar en `CORS_ORIGINS` de `personal-api`.
 
 ## Scripts
 
@@ -29,31 +30,11 @@ npm run dev
 npm run build
 npm run typecheck
 npm run lint
-npm test
-npx playwright test e2e/finance-happy-path.spec.ts
+npm run preview
 ```
 
-Playwright asume API en `:3000`, SPA en `:5173` y el ledger tracer ya sembrado.
-No imprime passwords ni tokens.
+No hay pruebas unitarias ni end-to-end en este proyecto. Las verificaciones son `typecheck` y `lint`.
 
-## Deployment (GitHub Pages)
+## Despliegue (GitHub Pages)
 
-A push to `main` runs `.github/workflows/deploy.yml` (lint, typecheck, test,
-build) and deploys `dist/` to Pages at
-`https://franciscoveloz1.github.io/finance-app/`.
-
-Local `npm run dev` stays at `/`. The Pages `base` (`/finance-app/`) is set
-only in CI via `VITE_BASE_PATH`. Production API origin is the
-`VITE_API_BASE_URL` repository secret (no trailing slash).
-
-```bash
-gh secret set VITE_API_BASE_URL --body "https://YOUR-API.up.railway.app"
-```
-
-On `personal-api`, include `https://franciscoveloz1.github.io` in `CORS_ORIGINS`.
-
-## Auth
-
-La SPA guarda solo el refresh token en `sessionStorage` (`finance:refresh:v1`).
-El access token vive en memoria. Tras login siempre consulta `GET /api/v1/auth/me`.
-Un 401 reintenta refresh una vez; si falla, redirige a `/login`.
+Un push a `main` ejecuta `.github/workflows/deploy.yml` (lint, typecheck, build) y publica `dist/` en Pages. La URL de la API en producción va en el secret `VITE_API_BASE_URL` (sin barra final). En `personal-api`, añade el origen de Pages a `CORS_ORIGINS`.

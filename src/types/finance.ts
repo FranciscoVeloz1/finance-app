@@ -1,189 +1,159 @@
-/**
- * UI-facing domain contracts.
- * Amounts are plain numbers here only for presentation; the backend remains the
- * calculation authority (docs/architecture/finance-app/architecture.md §3.6).
- */
+import { z } from 'zod';
+import { amountPattern } from '../utils/money';
 
-export type AccountType = 'debit' | 'cash' | 'credit' | 'savings-fund' | 'other';
+export const predictionSchema = z.object({
+  expectedExpenditure: z.string(),
+  actualExpenditure: z.string()
+});
 
-export type ItemStatus = 'planned' | 'realized' | 'cancelled';
+export const allocationSchema = z.object({
+  accountBalanceSum: z.string(),
+  exceedsBudget: z.boolean()
+});
 
-export type TemporalClass = 'past' | 'current' | 'future';
+export const periodSchema = z.object({
+  id: z.string(),
+  periodName: z.string(),
+  reportPeriodBegin: z.string(),
+  reportPeriodEnd: z.string(),
+  periodBudget: z.string(),
+  archived: z.boolean(),
+  archivedAt: z.string().nullable(),
+  prediction: predictionSchema.nullable(),
+  allocation: allocationSchema,
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
 
-export type CoverageStatus = 'sufficient' | 'insufficient' | 'surplus';
+export const periodsSchema = z.array(periodSchema);
 
-export type BudgetGroupId = 'services' | 'groceries' | 'outings' | 'extras';
+export const periodPayloadSchema = z.object({
+  periodName: z.string(),
+  reportPeriodBegin: z.string(),
+  reportPeriodEnd: z.string(),
+  periodBudget: z.string()
+});
 
-export type MovementKind =
-  | 'income'
-  | 'expense'
-  | 'transfer'
-  | 'credit-purchase'
-  | 'credit-payment';
+export const periodFormSchema = z
+  .object({
+    periodName: z.string().trim().min(1, 'Name the period.').max(80, 'Keep the name under 80 characters.'),
+    reportPeriodBegin: z.string().min(1, 'Choose when the period starts.'),
+    reportPeriodEnd: z.string().min(1, 'Choose when the period ends.'),
+    periodBudget: z.string().trim().regex(amountPattern, 'Enter an amount such as 3000 or 3000.50.')
+  })
+  .refine(
+    (value) => {
+      return Date.parse(value.reportPeriodEnd) > Date.parse(value.reportPeriodBegin);
+    },
+    {
+      message: 'The end must be after the start.',
+      path: ['reportPeriodEnd']
+    }
+  );
 
-export type AlertLevel = 'info' | 'warning' | 'negative';
+export const predictionFormSchema = z.object({
+  expectedExpenditure: z.string().trim().regex(amountPattern, 'Enter an amount such as 3000 or 3000.50.')
+});
 
-/** `YYYY-MM` — a calendar period, never a timestamp. */
-export type PeriodId = string;
+export const accountSchema = z.object({
+  id: z.string(),
+  periodId: z.string(),
+  name: z.string(),
+  balance: z.string(),
+  accountLimit: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
 
-/** `YYYY-MM-DD` — a calendar date, never a timestamp. */
-export type CalendarDate = string;
+export const accountsSchema = z.array(accountSchema);
 
-export interface Account {
-  id: string;
-  label: string;
-  type: AccountType;
-  active: boolean;
-  openingBalance: number;
-  derivedBalance: number;
-  includedInProjections: boolean;
-  creditLimit?: number;
-  creditDebt?: number;
-  statementDay?: number;
-  paymentDay?: number;
-}
+export const accountFormSchema = z.object({
+  periodId: z.string().min(1, 'Choose a period.'),
+  name: z.string().trim().min(1, 'Name the account.').max(80, 'Keep the name under 80 characters.'),
+  balance: z.string().trim().regex(amountPattern, 'Enter an amount such as 1500 or 1500.25.'),
+  accountLimit: z.string().trim().regex(amountPattern, 'Enter an amount such as 2000 or 2000.00.')
+});
 
-export interface PlanVsRealTotals {
-  expected: number;
-  real: number;
-}
+export const categorySchema = z.object({
+  id: z.string(),
+  categoryName: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
 
-export interface CategoryBudget {
-  id: BudgetGroupId;
-  label: string;
-  planned: number;
-  real: number;
-  limit: number | null;
-  /** Remaining against what has actually been consumed. */
-  remainingReal: number;
-  /** Remaining if every pending planned item is realized; null when none pending. */
-  remainingProjected: number | null;
-}
+export const categoriesSchema = z.array(categorySchema);
 
-export interface Movement {
-  id: string;
-  date: CalendarDate;
-  concept: string;
-  kind: MovementKind;
-  status: ItemStatus;
-  amount: number;
-  accountId: string;
-  accountLabel: string;
-  categoryId?: BudgetGroupId;
-  categoryLabel?: string;
-  /** Differs from the recurring template that generated it. */
-  overridden?: boolean;
-  notes?: string;
-}
+export const categoryFormSchema = z.object({
+  categoryName: z.string().trim().min(1, 'Name the category.').max(60, 'Keep the name under 60 characters.')
+});
 
-export interface CreditCardSummary {
-  accountId: string;
-  label: string;
-  limit: number;
-  debt: number;
-  used: number;
-  available: number;
-  availableProjected: number | null;
-  purchases: Movement[];
-  payments: Movement[];
-}
+export type Category = z.infer<typeof categorySchema>;
+export type CategoryFormValues = z.infer<typeof categoryFormSchema>;
+export type Prediction = z.infer<typeof predictionSchema>;
+export type Period = z.infer<typeof periodSchema>;
+export type PeriodPayload = z.infer<typeof periodPayloadSchema>;
+export type PeriodFormValues = z.infer<typeof periodFormSchema>;
+export type PredictionFormValues = z.infer<typeof predictionFormSchema>;
+export const purchaseSchema = z.object({
+  id: z.string(),
+  accountId: z.string(),
+  accountName: z.string(),
+  periodId: z.string(),
+  categoryId: z.string(),
+  categoryName: z.string(),
+  purchaseName: z.string(),
+  price: z.string(),
+  purchasedAt: z.string(),
+  comments: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
 
-export interface SavingsFundSummary {
-  accountId: string;
-  label: string;
-  accumulatedBalance: number;
-  movements: Movement[];
-}
+export const purchasesSchema = z.array(purchaseSchema);
 
-export interface CashWithdrawalSummary {
-  amount: number;
-  sourceAccountLabel: string;
-  targetAccountLabel: string;
-  coverage: CoverageStatus;
-  cashRemaining: number;
-  overridden: boolean;
-}
+export const purchaseFormSchema = z.object({
+  accountId: z.string().min(1, 'Choose an account.'),
+  categoryId: z.string().min(1, 'Choose a category.'),
+  purchaseName: z.string().trim().min(1, 'Name the purchase.').max(120, 'Keep the name under 120 characters.'),
+  price: z.string().trim().regex(amountPattern, 'Enter an amount such as 42 or 42.50.'),
+  purchasedAt: z
+    .string()
+    .min(1, 'Choose when it happened.')
+    .refine(
+      (value) => {
+        return !Number.isNaN(Date.parse(value));
+      },
+      'Choose a valid date and time.'
+    ),
+  comments: z.string().trim().max(500, 'Keep comments under 500 characters.')
+});
 
-export interface PeriodAlert {
-  id: string;
-  level: AlertLevel;
-  title: string;
-  detail: string;
-}
+export const purchasePayloadSchema = z.object({
+  accountId: z.string(),
+  categoryId: z.string(),
+  purchaseName: z.string(),
+  price: z.string(),
+  purchasedAt: z.string(),
+  comments: z.string()
+});
 
-export interface Suggestion {
-  id: string;
-  title: string;
-  explanation: string;
-  origin: string;
-}
+export type Purchase = z.infer<typeof purchaseSchema>;
+export type PurchaseFormValues = z.infer<typeof purchaseFormSchema>;
+export type PurchasePayload = z.infer<typeof purchasePayloadSchema>;
 
-export interface PeriodSummary {
-  periodId: PeriodId;
-  expectedSavings: number;
-  realSavings: number;
-  availableCash: number;
-  income: PlanVsRealTotals;
-  expense: PlanVsRealTotals;
-  categories: CategoryBudget[];
-  accounts: Account[];
-  credit: CreditCardSummary[];
-  savingsFund: SavingsFundSummary | null;
-  withdrawal: CashWithdrawalSummary | null;
-  alerts: PeriodAlert[];
-  suggestions: Suggestion[];
-}
+export const purchaseGroupSchema = z.object({
+  accountId: z.string(),
+  accountName: z.string(),
+  purchases: purchasesSchema
+});
 
-export interface TimelineEntry {
-  periodId: PeriodId;
-  year?: number;
-  month?: number;
-  expectedSavings: number;
-  hasAlert: boolean;
-}
+export const currentPeriodPurchasesSchema = z.object({
+  period: periodSchema.nullable(),
+  groups: z.array(purchaseGroupSchema)
+});
 
-export interface Category {
-  id: string;
-  label: string;
-  group: BudgetGroupId;
-  custom: boolean;
-  active: boolean;
-  usageCount?: number;
-}
+export type PurchaseGroup = z.infer<typeof purchaseGroupSchema>;
+export type CurrentPeriodPurchases = z.infer<typeof currentPeriodPurchasesSchema>;
 
-export interface RecurringRule {
-  id: string;
-  label: string;
-  group: BudgetGroupId;
-  kind: 'service' | 'base-budget' | 'withdrawal';
-  baseAmount: number;
-  effectiveFrom: PeriodId;
-  paused: boolean;
-}
-
-export interface PropagationDelta {
-  periodId: PeriodId;
-  concept: string;
-  expenseDelta: number;
-  savingsDelta: number;
-  balanceDelta: number;
-}
-
-export interface PropagationConflict {
-  periodId: PeriodId;
-  concept: string;
-  reason: string;
-}
-
-export type TableDensity = 'comfortable' | 'compact';
-
-export interface Preferences {
-  density: TableDensity;
-  hideCancelledByDefault: boolean;
-  hidePlannedByDefault: boolean;
-  showTemporalClassifier: boolean;
-  reducedMotion: boolean;
-}
-
-/** Every async zone renders one of these; error keeps a retry affordance. */
-export type ZoneStatus = 'loading' | 'ready' | 'empty' | 'error';
+export type Account = z.infer<typeof accountSchema>;
+export type AccountFormValues = z.infer<typeof accountFormSchema>;

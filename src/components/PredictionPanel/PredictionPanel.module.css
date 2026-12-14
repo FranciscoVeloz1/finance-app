@@ -1,0 +1,9 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.amount {
+  font-size: var(--text-strong);
+  font-weight: 600;
+}

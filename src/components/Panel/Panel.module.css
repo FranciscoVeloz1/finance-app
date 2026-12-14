@@ -1,0 +1,30 @@
+.panel {
+  position: relative;
+  background: var(--box);
+  border: var(--line);
+  border-radius: var(--radius);
+}
+
+.title {
+  padding: var(--space-2) var(--space-4);
+  background: var(--head);
+  border-bottom: var(--line);
+  font-size: var(--text-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hiddenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
