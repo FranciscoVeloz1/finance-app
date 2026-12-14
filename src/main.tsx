@@ -18,10 +18,22 @@ if (container === null) {
 
 const queryClient = new QueryClient();
 
+// Vite's base is "/" locally and "/finance-app/" on GitHub Pages.
+// The router must use the same prefix, or a link to "/" leaves the project site.
+function routerBasename(): string | undefined {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  if (base === '') {
+    return undefined;
+  }
+
+  return base;
+}
+
 createRoot(container).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename()}>
         <SessionProvider>
           <App />
         </SessionProvider>
