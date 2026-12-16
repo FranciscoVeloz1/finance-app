@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useClearAccountPurchases } from '../../hooks/usePurchases';
 import type { PurchaseGroup } from '../../types/finance';
 import { formatShortDateTime } from '../../utils/dateTime';
-import { formatAmount, sumAmounts } from '../../utils/money';
+import { absoluteAmount, formatAmount, isNegativeAmount, subtractAmounts, sumAmounts } from '../../utils/money';
 import { AccountPlate } from '../AccountPlate';
 import { Button } from '../Button';
 import { ClearAccountPurchasesDialog } from '../ClearAccountPurchasesDialog';
@@ -17,6 +17,28 @@ interface PurchaseGroupListProps {
 
 function countLabel(count: number): string {
   return count === 1 ? '1 purchase' : `${count} purchases`;
+}
+
+function AccountFigures({ limit, spent }: { limit: string; spent: string }) {
+  const left = subtractAmounts(limit, spent);
+  const overLimit = isNegativeAmount(left);
+
+  return (
+    <div className={styles.figures}>
+      <div className={`${styles.cell} ${styles.limit}`}>
+        <span className={styles.figureLabel}>Limit</span>
+        <span className={styles.figureValue}>{formatAmount(limit)}</span>
+      </div>
+      <div className={styles.cell}>
+        <span className={styles.figureLabel}>Spent</span>
+        <span className={styles.figureValue}>{formatAmount(spent)}</span>
+      </div>
+      <div className={`${styles.cell} ${overLimit ? styles.over : styles.left}`}>
+        <span className={styles.figureLabel}>{overLimit ? 'Over' : 'Left'}</span>
+        <span className={styles.figureValue}>{formatAmount(overLimit ? absoluteAmount(left) : left)}</span>
+      </div>
+    </div>
+  );
 }
 
 // One identical table module per account, stacked top to bottom like the monthly sheet.
@@ -37,6 +59,11 @@ export function PurchaseGroupList({ groups, newPurchaseId, canClear }: PurchaseG
       {groups.map((group, index) => {
         const headingId = `account-${group.accountId}`;
         const showClear = canClear && group.purchases.length > 0;
+        const spent = sumAmounts(
+          group.purchases.map((purchase) => {
+            return purchase.price;
+          })
+        );
 
         return (
           <section key={group.accountId} className={styles.module} aria-labelledby={headingId}>
@@ -61,6 +88,7 @@ export function PurchaseGroupList({ groups, newPurchaseId, canClear }: PurchaseG
                 </span>
               }
             />
+            <AccountFigures limit={group.accountLimit} spent={spent} />
             <table className={styles.table}>
               <thead>
                 <tr>
