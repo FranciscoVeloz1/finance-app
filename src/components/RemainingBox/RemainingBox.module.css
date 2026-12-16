@@ -1,6 +1,6 @@
 .box {
   display: grid;
-  border: 2px solid var(--ink);
+  border: var(--line);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -43,11 +43,11 @@
 }
 
 .figure {
-  font-size: 4rem;
+  font-size: 3.875rem;
 }
 
 .figureLong {
-  font-size: 3rem;
+  font-size: 2.875rem;
 }
 
 .overspent {
@@ -70,7 +70,7 @@
 .segments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 2px solid var(--ink);
+  border-top: var(--line);
 }
 
 .segment {
@@ -81,7 +81,7 @@
 }
 
 .segment + .segment {
-  border-left: 2px solid var(--ink);
+  border-left: var(--line);
 }
 
 .planSegment {

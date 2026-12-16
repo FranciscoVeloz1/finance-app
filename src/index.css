@@ -14,31 +14,31 @@
   --ink-3: #565c63;
   --rule-soft: #c9ccc4;
 
-  --band: #0f4c47;
-  --band-deep: #0b3b37;
-  --band-ink: #f3f4f0;
+  --band: #2d736b;
+  --band-deep: #2d6973;
+  --band-ink: #f7f6f2;
 
-  --plan: #f6d9b8;
-  --actual: #cfe0f7;
-  --head: #d8e8cb;
-  --notice: #fbebc5;
-  --alert: #a32d1e;
+  --plan: #d7e6d4;
+  --actual: #d5dee6;
+  --head: #d4e4df;
+  --notice: #d7e4dc;
+  --alert: #8f4038;
 
-  --ribbon-0: #1f5fbf;
-  --ribbon-1: #7a3e9d;
-  --ribbon-2: #8a5a00;
-  --ribbon-3: #1f7a5c;
+  --ribbon-0: #3d7358;
+  --ribbon-1: #2d6973;
+  --ribbon-2: #2d7346;
+  --ribbon-3: #3d5873;
 
-  --hatch: repeating-linear-gradient(135deg, rgb(163 45 30 / 22%) 0 5px, transparent 5px 10px);
+  --hatch: repeating-linear-gradient(135deg, rgb(143 64 56 / 22%) 0 5px, transparent 5px 10px);
 
-  --font: 'Barlow Semi Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --text-label: 0.75rem;
-  --text-caption: 0.875rem;
-  --text-body: 1.0625rem;
-  --text-strong: 1.25rem;
-  --text-title: 1.5rem;
-  --text-display: 3.5rem;
+  --text-label: 0.6875rem;
+  --text-caption: 0.8125rem;
+  --text-body: 1rem;
+  --text-strong: 1.1875rem;
+  --text-title: 1.4375rem;
+  --text-display: 3.375rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -47,9 +47,9 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
-  --line: 1.5px solid var(--ink);
+  --line: 1px solid #c8c3b8;
   --hair: 1px solid var(--rule-soft);
-  --radius: 2px;
+  --radius: 12px;
   --control: 3rem;
   --touch: 2.75rem;
   --measure: 44rem;

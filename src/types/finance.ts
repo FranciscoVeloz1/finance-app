@@ -144,6 +144,7 @@ export type PurchasePayload = z.infer<typeof purchasePayloadSchema>;
 export const purchaseGroupSchema = z.object({
   accountId: z.string(),
   accountName: z.string(),
+  accountLimit: z.string(),
   purchases: purchasesSchema
 });
 
