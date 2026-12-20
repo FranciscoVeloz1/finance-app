@@ -1,6 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { createCategory, deleteCategory, listCategories, renameCategory } from '../api/categories';
 import type { CategoryFormValues } from '../types/finance';
+import { accountKeys } from './useAccounts';
+import { currentPeriodKeys } from './useCurrentPeriod';
+import { purchaseKeys } from './usePurchases';
 
 export const categoryKeys = {
   all: ['categories'] as const
@@ -15,6 +18,15 @@ export function useCategories() {
   });
 }
 
+function invalidateCategoryQueries(queryClient: QueryClient): Promise<unknown> {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: categoryKeys.all }),
+    queryClient.invalidateQueries({ queryKey: accountKeys.all }),
+    queryClient.invalidateQueries({ queryKey: purchaseKeys.all }),
+    queryClient.invalidateQueries({ queryKey: currentPeriodKeys.current })
+  ]);
+}
+
 export function useCreateCategory() {
   const queryClient = useQueryClient();
 
@@ -23,7 +35,7 @@ export function useCreateCategory() {
       return createCategory(values);
     },
     onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      return invalidateCategoryQueries(queryClient);
     }
   });
 }
@@ -36,7 +48,7 @@ export function useRenameCategory() {
       return renameCategory(categoryId, values);
     },
     onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      return invalidateCategoryQueries(queryClient);
     }
   });
 }
@@ -49,7 +61,7 @@ export function useDeleteCategory() {
       return deleteCategory(categoryId);
     },
     onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      return invalidateCategoryQueries(queryClient);
     }
   });
 }

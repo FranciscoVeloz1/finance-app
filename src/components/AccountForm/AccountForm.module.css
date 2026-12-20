@@ -6,15 +6,57 @@
   border-block: var(--hair);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-4);
-}
-
 .amount {
   font-size: var(--text-strong);
   font-weight: 600;
+}
+
+.categories {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.categoryList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryItem {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.categoryToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  font-weight: 600;
+}
+
+.categoryToggle input {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .actions {

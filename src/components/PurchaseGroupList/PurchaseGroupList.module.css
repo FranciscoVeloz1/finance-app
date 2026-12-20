@@ -154,10 +154,41 @@
   white-space: nowrap;
 }
 
+.editHead,
+.editCell {
+  width: 1%;
+  padding: var(--space-1) var(--space-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.editHead {
+  background: var(--head);
+  border-bottom: var(--line);
+}
+
+.editHeadLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.editCell {
+  border-bottom: var(--hair);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child .editCell {
+  border-bottom: 0;
+}
+
 /* The newest row is marked with heavy ink rules and the New tag, never a role tint. */
 .newRow .itemCell,
 .newRow .categoryCell,
-.newRow .costCell {
+.newRow .costCell,
+.newRow .editCell {
   box-shadow:
     inset 0 2px 0 var(--ink),
     inset 0 -2px 0 var(--ink);

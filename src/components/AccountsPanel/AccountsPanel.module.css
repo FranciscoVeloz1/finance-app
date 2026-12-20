@@ -40,6 +40,13 @@
   color: var(--ink-3);
 }
 
+.assigned {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
 .actions {
   display: flex;
   gap: var(--space-2);

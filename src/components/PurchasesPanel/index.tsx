@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../Button';
-import type { ForeignKeyOption } from '../ForeignKeySelect';
 import { Notice } from '../Notice';
 import { Panel } from '../Panel';
 import { PurchaseForm } from '../PurchaseForm';
 import { useAccounts } from '../../hooks/useAccounts';
-import { useCategories } from '../../hooks/useCategories';
 import { useCreatePurchase, useDeletePurchase, usePurchases, useUpdatePurchase } from '../../hooks/usePurchases';
 import type { Period, PurchaseFormValues } from '../../types/finance';
 import { formatShortDateTime } from '../../utils/dateTime';
@@ -25,7 +23,6 @@ interface PurchasesPanelProps {
 export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
   const purchasesQuery = usePurchases(period.id);
   const accountsQuery = useAccounts(period.id);
-  const categoriesQuery = useCategories();
   const createMutation = useCreatePurchase();
   const updateMutation = useUpdatePurchase();
   const deleteMutation = useDeletePurchase();
@@ -36,16 +33,11 @@ export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
 
   const purchases = purchasesQuery.data ?? [];
   const accounts = accountsQuery.data ?? [];
-  const categories = categoriesQuery.data ?? [];
-
-  const accountOptions: ForeignKeyOption[] = accounts.map((account) => {
-    return { value: account.id, label: account.name };
-  });
-  const categoryOptions: ForeignKeyOption[] = categories.map((category) => {
-    return { value: category.id, label: category.categoryName };
+  const hasAssignedCategories = accounts.some((account) => {
+    return account.categories.length > 0;
   });
 
-  const canAdd = !disabled && accounts.length > 0 && categories.length > 0;
+  const canAdd = !disabled && accounts.length > 0 && hasAssignedCategories;
   const mutationError = createMutation.error ?? updateMutation.error ?? deleteMutation.error;
 
   function handleCreate(values: PurchaseFormValues) {
@@ -83,9 +75,10 @@ export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
         <p className={styles.hint}>Add an account above first. Every purchase belongs to one account.</p>
       )}
 
-      {categoriesQuery.isSuccess && categories.length === 0 && (
+      {accountsQuery.isSuccess && accounts.length > 0 && !hasAssignedCategories && (
         <p className={styles.hint}>
-          Create a category first. Every purchase needs one. <Link to="/categories">Go to categories</Link>
+          Assign a category to an account first. Every purchase needs one that belongs to its account.{' '}
+          <Link to="/categories">Go to categories</Link>
         </p>
       )}
 
@@ -114,8 +107,7 @@ export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
                   <PurchaseForm
                     id={`purchase-${purchase.id}`}
                     initialValues={toPurchaseFormValues(purchase)}
-                    accountOptions={accountOptions}
-                    categoryOptions={categoryOptions}
+                    accounts={accounts}
                     submitLabel="Save purchase"
                     isSaving={updateMutation.isPending}
                     focusAmount={false}
@@ -201,8 +193,7 @@ export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
           <PurchaseForm
             id="new-purchase"
             initialValues={addValues}
-            accountOptions={accountOptions}
-            categoryOptions={categoryOptions}
+            accounts={accounts}
             submitLabel="Add purchase"
             isSaving={createMutation.isPending}
             focusAmount
@@ -218,7 +209,7 @@ export function PurchasesPanel({ period, disabled }: PurchasesPanelProps) {
             block
             onClick={() => {
               setEditingId(null);
-              setAddValues(newPurchaseFormValues(accountOptions, categoryOptions));
+              setAddValues(newPurchaseFormValues(accounts));
             }}
           >
             Add purchase

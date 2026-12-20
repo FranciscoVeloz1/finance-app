@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tansta
 import { createAccount, deleteAccount, listAccounts, updateAccount } from '../api/accounts';
 import type { AccountFormValues } from '../types/finance';
 import { periodKeys } from './usePeriods';
+import { purchaseKeys } from './usePurchases';
+import { currentPeriodKeys } from './useCurrentPeriod';
 
 export const accountKeys = {
   all: ['accounts'] as const,
@@ -10,11 +12,13 @@ export const accountKeys = {
   }
 };
 
-// Account changes move the period's allocation total, so periods refresh too.
+// Account changes move allocation, assigned limits, and which categories a purchase may use.
 function invalidateAccountQueries(queryClient: QueryClient): Promise<unknown> {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: accountKeys.all }),
-    queryClient.invalidateQueries({ queryKey: periodKeys.all })
+    queryClient.invalidateQueries({ queryKey: periodKeys.all }),
+    queryClient.invalidateQueries({ queryKey: purchaseKeys.all }),
+    queryClient.invalidateQueries({ queryKey: currentPeriodKeys.current })
   ]);
 }
 
