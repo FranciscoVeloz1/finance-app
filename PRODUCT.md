@@ -21,9 +21,9 @@ The spreadsheet the owner already trusts, rebuilt for a phone: per-account secti
 ## Operating Context
 
 - The owner works in budget periods with a name, a start and an end (for example 14 Dec to 21 Dec, or 25 Dec to 25 Jan). One open period is the current one. A period archives itself when it ends and becomes read-only.
-- Each period has accounts (for example Debito and Credito), each with a balance and a limit.
-- The owner keeps their own purchase categories (for example Mandado, Servicios mensuales).
-- A purchase belongs to one account and one category and may carry a comment.
+- Each period has accounts (for example Debito and Credito), each with a balance. The account limit is the sum of the limits on the categories assigned to that account.
+- The owner keeps a personal category catalog (for example Mandado, Servicios mensuales). Each account is assigned its own subset of those categories, each with its own limit.
+- A purchase belongs to one account and one category assigned to that account, and may carry a comment.
 - The spreadsheet shows a summary block (expected spending, real spending, savings) and one table per account with item, cost, and observations, in color-coded sections.
 - Amounts have exactly two decimals. Overspending shows as a negative remaining amount.
 - The app talks to `personal-api`, which lives in its own repository.
@@ -34,7 +34,9 @@ The spreadsheet the owner already trusts, rebuilt for a phone: per-account secti
 - Periods: create, edit, delete while open; archived periods reject every change.
 - One expected-spending figure per period; "what remains" is the budget minus all purchases in the period.
 - Accounts may add up to more than the budget; the product warns and still saves.
-- Categories are unique per owner and cannot be deleted while purchases use them.
+- Categories are unique per owner and cannot be deleted while purchases or templates use them.
+- Creating or editing an account assigns catalog categories and a limit for each. A category cannot leave an account while that account still has purchases in it.
+- Purchase templates are reusable names tied to a category. Assigning a category can copy those templates onto the account as 0.00 purchases.
 - Period, account, and category are chosen from dropdowns listing the owner's own records, newest first. The owner is never selectable.
 - No unit tests and no end-to-end tests; the product owner forbids them.
 - Interface copy is in English; the owner's data stays in Spanish.

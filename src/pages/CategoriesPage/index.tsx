@@ -29,7 +29,10 @@ export function CategoriesPage() {
     <div className={styles.page}>
       <header className={styles.head}>
         <h1 className={styles.title}>Categories</h1>
-        <p className={styles.intro}>Group purchases by what they are for, such as Groceries or Rent.</p>
+        <p className={styles.intro}>
+          Name the kinds of spending you track, such as Groceries or Rent. Assign them to an account when you add or
+          edit that account.
+        </p>
       </header>
 
       <Panel id="add-category" title="Add a category">
@@ -129,7 +132,8 @@ export function CategoriesPage() {
                   {confirmingDeleteId === category.id && (
                     <div className={styles.confirm}>
                       <Notice tone="alert" label="Confirm" role="alert">
-                        Delete “{category.categoryName}”? A category that purchases still use cannot be deleted.
+                        Delete “{category.categoryName}”? A category that purchases or templates still use cannot be
+                        deleted.
                       </Notice>
                       <div className={styles.confirmActions}>
                         <Button

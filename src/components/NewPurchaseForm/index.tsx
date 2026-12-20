@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Notice } from '../Notice';
-import type { ForeignKeyOption } from '../ForeignKeySelect';
 import { PurchaseForm } from '../PurchaseForm';
 import { useAccounts } from '../../hooks/useAccounts';
-import { useCategories } from '../../hooks/useCategories';
 import { useCreatePurchase } from '../../hooks/usePurchases';
-import type { Account, Category, Period } from '../../types/finance';
+import type { Account, Period } from '../../types/finance';
 import { describeRequestError } from '../../utils/describeRequestError';
 import { markJustLogged } from '../../utils/justLogged';
 import { saveLastPurchaseChoice } from '../../utils/lastPurchaseChoice';
@@ -18,19 +16,22 @@ interface NewPurchaseFormProps {
   onDone: () => void;
 }
 
+function accountHasCategories(account: Account): boolean {
+  return account.categories.length > 0;
+}
+
 export function NewPurchaseForm({ period, onDone }: NewPurchaseFormProps) {
   const accountsQuery = useAccounts(period.id);
-  const categoriesQuery = useCategories();
 
-  if (accountsQuery.isError || categoriesQuery.isError) {
+  if (accountsQuery.isError) {
     return (
       <Notice tone="error" label="Error" role="alert">
-        {describeRequestError(accountsQuery.error ?? categoriesQuery.error, 'Could not load the form. Try again.')}
+        {describeRequestError(accountsQuery.error, 'Could not load the form. Try again.')}
       </Notice>
     );
   }
 
-  if (!accountsQuery.isSuccess || !categoriesQuery.isSuccess) {
+  if (!accountsQuery.isSuccess) {
     return (
       <p role="status" className={styles.status}>
         Loading…
@@ -46,33 +47,29 @@ export function NewPurchaseForm({ period, onDone }: NewPurchaseFormProps) {
     );
   }
 
-  if (categoriesQuery.data.length === 0) {
+  if (!accountsQuery.data.some(accountHasCategories)) {
     return (
       <p className={styles.hint}>
-        Create a category first. <Link to="/categories" onClick={onDone}>Go to categories</Link>
+        Assign a category to an account first.{' '}
+        <Link to={`/periods/${period.id}`} onClick={onDone}>
+          Open the period
+        </Link>
       </p>
     );
   }
 
-  return <NewPurchaseFormBody accounts={accountsQuery.data} categories={categoriesQuery.data} onDone={onDone} />;
+  return <NewPurchaseFormBody accounts={accountsQuery.data} onDone={onDone} />;
 }
 
 interface NewPurchaseFormBodyProps {
   accounts: Account[];
-  categories: Category[];
   onDone: () => void;
 }
 
-function NewPurchaseFormBody({ accounts, categories, onDone }: NewPurchaseFormBodyProps) {
+function NewPurchaseFormBody({ accounts, onDone }: NewPurchaseFormBodyProps) {
   const createMutation = useCreatePurchase();
-  const accountOptions: ForeignKeyOption[] = accounts.map((account) => {
-    return { value: account.id, label: account.name };
-  });
-  const categoryOptions: ForeignKeyOption[] = categories.map((category) => {
-    return { value: category.id, label: category.categoryName };
-  });
   const [draft] = useState(() => {
-    return newPurchaseFormValues(accountOptions, categoryOptions);
+    return newPurchaseFormValues(accounts);
   });
 
   return (
@@ -80,8 +77,7 @@ function NewPurchaseFormBody({ accounts, categories, onDone }: NewPurchaseFormBo
       <PurchaseForm
         id="new-purchase-dialog"
         initialValues={draft}
-        accountOptions={accountOptions}
-        categoryOptions={categoryOptions}
+        accounts={accounts}
         submitLabel="Save purchase"
         isSaving={createMutation.isPending}
         focusAmount

@@ -81,7 +81,13 @@ export function HomePage() {
         <h2 id="by-account-title" className={styles.sectionTitle}>
           Purchases by account
         </h2>
-        <PurchaseGroupList groups={groups} newPurchaseId={newPurchaseId} canClear={!period.archived} />
+        <PurchaseGroupList
+          periodId={period.id}
+          groups={groups}
+          newPurchaseId={newPurchaseId}
+          canClear={!period.archived}
+          canEdit={!period.archived}
+        />
       </section>
 
       {period.allocation.exceedsBudget && (

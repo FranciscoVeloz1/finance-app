@@ -6,9 +6,10 @@ SPA mobile-first para llevar el presupuesto por periodos (React 19 + TypeScript 
 
 - **Periodos**: crea un periodo con nombre, fechas y presupuesto. Al terminar se archiva solo y deja de aceptar cambios.
 - **Gasto esperado**: fija cuánto esperas gastar. "Lo que queda" es el presupuesto menos la suma de las compras del periodo.
-- **Cuentas**: tarjetas, ahorros, etc., con saldo y límite. Si la suma de saldos supera el presupuesto, aparece un aviso, pero puedes guardar igual.
-- **Categorías**: listas propias, únicas por persona. No se puede borrar una categoría que aún usan compras.
-- **Compras**: cada una pertenece a una cuenta y a una categoría. Al guardar, editar o borrar, "lo que queda" se recalcula en el momento.
+- **Cuentas**: tarjetas, ahorros, etc., con saldo. Al crear o editar una cuenta se eligen sus categorías y el límite de cada una. El límite de la cuenta es la suma de esos límites. Si la suma de saldos supera el presupuesto, aparece un aviso, pero puedes guardar igual.
+- **Categorías**: catálogo propio, único por persona. No se puede borrar una categoría que aún usan compras o plantillas.
+- **Plantillas**: nombres de compra reutilizables, cada uno ligado a una categoría. Tienen su propia pantalla de alta, edición y baja.
+- **Compras**: cada una pertenece a una cuenta y a una categoría asignada a esa cuenta. Al asignar una categoría puedes copiar sus plantillas como compras en 0.00 y luego cambiar el costo o borrarlas. Al guardar, editar o borrar, "lo que queda" se recalcula en el momento.
 - **Inicio**: muestra el periodo actual con lo que queda y las compras agrupadas por categoría (A a Z, la más reciente primero).
 
 ## Arranque rápido

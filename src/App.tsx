@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { PeriodEditorPage } from './pages/PeriodEditorPage';
 import { PeriodsPage } from './pages/PeriodsPage';
 import { SignInPage } from './pages/SignInPage';
+import { TemplatesPage } from './pages/TemplatesPage';
 
 export function App() {
   return (
@@ -23,6 +24,7 @@ export function App() {
         <Route path="periods/new" element={<PeriodEditorPage />} />
         <Route path="periods/:periodId" element={<PeriodEditorPage />} />
         <Route path="categories" element={<CategoriesPage />} />
+        <Route path="templates" element={<TemplatesPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

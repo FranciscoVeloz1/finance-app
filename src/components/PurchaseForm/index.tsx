@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { purchaseFormSchema, type PurchaseFormValues } from '../../types/finance';
+import { purchaseFormSchema, type Account, type PurchaseFormValues } from '../../types/finance';
 import { fieldAria } from '../../utils/fieldAria';
+import { categoryOptionsForAccount } from '../../utils/purchaseForm';
 import { Button } from '../Button';
 import { Field } from '../Field';
 import { ForeignKeySelect, type ForeignKeyOption } from '../ForeignKeySelect';
@@ -27,8 +28,7 @@ function isFormField(value: PropertyKey | undefined): value is FormField {
 interface PurchaseFormProps {
   id: string;
   initialValues: PurchaseFormValues;
-  accountOptions: ForeignKeyOption[];
-  categoryOptions: ForeignKeyOption[];
+  accounts: Account[];
   submitLabel: string;
   isSaving: boolean;
   focusAmount: boolean;
@@ -41,8 +41,7 @@ interface PurchaseFormProps {
 export function PurchaseForm({
   id,
   initialValues,
-  accountOptions,
-  categoryOptions,
+  accounts,
   submitLabel,
   isSaving,
   focusAmount,
@@ -61,9 +60,35 @@ export function PurchaseForm({
     }
   }, [focusAmount]);
 
+  const accountOptions: ForeignKeyOption[] = accounts.map((account) => {
+    return { value: account.id, label: account.name };
+  });
+  const selectedAccount = accounts.find((account) => {
+    return account.id === values.accountId;
+  });
+  const categoryOptions: ForeignKeyOption[] = (selectedAccount?.categories ?? []).map((assignment) => {
+    return { value: assignment.categoryId, label: assignment.categoryName };
+  });
+
   function updateField(field: FormField, value: string) {
     setValues((current) => {
-      return { ...current, [field]: value };
+      if (field !== 'accountId') {
+        return { ...current, [field]: value };
+      }
+
+      const nextAccount = accounts.find((account) => {
+        return account.id === value;
+      });
+      const allowed = categoryOptionsForAccount(nextAccount);
+      const categoryStillAssigned = allowed.some((option) => {
+        return option.value === current.categoryId;
+      });
+
+      return {
+        ...current,
+        accountId: value,
+        categoryId: categoryStillAssigned ? current.categoryId : ''
+      };
     });
   }
 

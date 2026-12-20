@@ -6,19 +6,37 @@ import type { ForeignKeyOption } from '../ForeignKeySelect';
 import { Notice } from '../Notice';
 import { Panel } from '../Panel';
 import { useAccounts, useCreateAccount, useDeleteAccount, useUpdateAccount } from '../../hooks/useAccounts';
+import { useCategories } from '../../hooks/useCategories';
 import { usePeriods } from '../../hooks/usePeriods';
+import { useTemplates } from '../../hooks/useTemplates';
 import type { Account, AccountFormValues, Period } from '../../types/finance';
 import { formatPeriodRange } from '../../utils/dateTime';
 import { describeRequestError } from '../../utils/describeRequestError';
 import { formatAmount } from '../../utils/money';
 import styles from './AccountsPanel.module.css';
 
+const EMPTY_ASSIGNED_IDS: ReadonlySet<string> = new Set();
+
+function assignedCategoryIds(account: Account): ReadonlySet<string> {
+  return new Set(
+    account.categories.map((assignment) => {
+      return assignment.categoryId;
+    })
+  );
+}
+
 function toFormValues(account: Account): AccountFormValues {
   return {
     periodId: account.periodId,
     name: account.name,
     balance: account.balance,
-    accountLimit: account.accountLimit
+    categories: account.categories.map((assignment) => {
+      return {
+        categoryId: assignment.categoryId,
+        categoryLimit: assignment.categoryLimit,
+        applyTemplates: false
+      };
+    })
   };
 }
 
@@ -29,6 +47,8 @@ interface AccountsPanelProps {
 
 export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
   const accountsQuery = useAccounts(period.id);
+  const categoriesQuery = useCategories();
+  const templatesQuery = useTemplates();
   const periodsQuery = usePeriods();
   const createMutation = useCreateAccount();
   const updateMutation = useUpdateAccount();
@@ -51,11 +71,17 @@ export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
 
   // Newest first from the API; ribbon colors follow creation order, oldest first.
   const accounts = accountsQuery.data ?? [];
+  const catalog = categoriesQuery.data ?? [];
+  const categoryIdsWithTemplates = new Set(
+    (templatesQuery.data ?? []).map((template) => {
+      return template.categoryId;
+    })
+  );
   const newAccountValues: AccountFormValues = {
     periodId: period.id,
     name: '',
     balance: '',
-    accountLimit: ''
+    categories: []
   };
 
   function handleCreate(values: AccountFormValues) {
@@ -96,10 +122,16 @@ export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
         </Notice>
       )}
 
-      {accountsQuery.isPending && (
+      {(accountsQuery.isPending || categoriesQuery.isPending || templatesQuery.isPending) && (
         <p role="status" className={styles.status}>
           Loading accounts…
         </p>
+      )}
+
+      {categoriesQuery.isError && (
+        <Notice tone="error" label="Error" role="alert">
+          {describeRequestError(categoriesQuery.error, 'Could not load categories. Try again.')}
+        </Notice>
       )}
 
       {accountsQuery.isError && (
@@ -117,10 +149,13 @@ export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
           {accounts.map((account, index) => {
             return (
               <li key={account.id} className={styles.item}>
-                {editingId === account.id ? (
+                {editingId === account.id && categoriesQuery.isSuccess && templatesQuery.isSuccess ? (
                   <AccountForm
                     id={`edit-account-${account.id}`}
                     initialValues={toFormValues(account)}
+                    catalog={catalog}
+                    categoryIdsWithTemplates={categoryIdsWithTemplates}
+                    alreadyAssignedIds={assignedCategoryIds(account)}
                     periodOptions={periodOptions}
                     submitLabel="Save account"
                     isSaving={updateMutation.isPending}
@@ -141,6 +176,15 @@ export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
                     />
                     <div className={styles.detail}>
                       <p className={styles.limit}>Limit {formatAmount(account.accountLimit)}</p>
+                      {account.categories.length > 0 && (
+                        <p className={styles.assigned}>
+                          {account.categories
+                            .map((assignment) => {
+                              return `${assignment.categoryName} ${formatAmount(assignment.categoryLimit)}`;
+                            })
+                            .join(' · ')}
+                        </p>
+                      )}
                       {!disabled && (
                         <div className={styles.actions}>
                           <Button
@@ -201,17 +245,26 @@ export function AccountsPanel({ period, disabled }: AccountsPanelProps) {
 
       {!disabled &&
         (isAdding ? (
-          <AccountForm
-            id="new-account"
-            initialValues={newAccountValues}
-            periodOptions={periodOptions}
-            submitLabel="Add account"
-            isSaving={createMutation.isPending}
-            onSubmit={handleCreate}
-            onCancel={() => {
-              setIsAdding(false);
-            }}
-          />
+          categoriesQuery.isSuccess && templatesQuery.isSuccess ? (
+            <AccountForm
+              id="new-account"
+              initialValues={newAccountValues}
+              catalog={catalog}
+              categoryIdsWithTemplates={categoryIdsWithTemplates}
+              alreadyAssignedIds={EMPTY_ASSIGNED_IDS}
+              periodOptions={periodOptions}
+              submitLabel="Add account"
+              isSaving={createMutation.isPending}
+              onSubmit={handleCreate}
+              onCancel={() => {
+                setIsAdding(false);
+              }}
+            />
+          ) : (
+            <p role="status" className={styles.status}>
+              Loading categories…
+            </p>
+          )
         ) : (
           <Button
             variant="secondary"

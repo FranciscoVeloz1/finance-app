@@ -55,6 +55,14 @@ export function AppShell() {
           >
             Categories
           </NavLink>
+          <NavLink
+            to="/templates"
+            className={({ isActive }) => {
+              return navLinkClass(isActive);
+            }}
+          >
+            Templates
+          </NavLink>
           <div className={styles.addSlot}>
             <Button variant="primary" block onClick={openAddPurchase}>
               Add purchase
