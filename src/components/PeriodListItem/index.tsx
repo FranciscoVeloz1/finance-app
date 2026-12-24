@@ -8,13 +8,12 @@ import styles from './PeriodListItem.module.css';
 
 const REMAINING_CLASS: Record<RemainingTone, string> = {
   figure: styles.remainingFigure,
-  overspent: styles.remainingOverspent,
-  note: styles.remainingNote
+  overspent: styles.remainingOverspent
 };
 
 export function PeriodListItem({ period }: { period: Period }) {
   const remaining = describeRemaining(period.prediction);
-  const remainingValue = remaining.tone === 'note' ? 'Not set' : remaining.text;
+  const remainingValue = remaining.text;
 
   return (
     <Link className={styles.item} to={`/periods/${period.id}`}>

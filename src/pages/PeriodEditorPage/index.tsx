@@ -5,17 +5,10 @@ import { Button, ButtonLink } from '../../components/Button';
 import { Notice } from '../../components/Notice';
 import { Panel } from '../../components/Panel';
 import { PeriodForm } from '../../components/PeriodForm';
-import { PredictionPanel } from '../../components/PredictionPanel';
 import { PurchasesPanel } from '../../components/PurchasesPanel';
 import { RemainingBox } from '../../components/RemainingBox';
-import {
-  useCreatePeriod,
-  useDeletePeriod,
-  usePeriod,
-  useSavePrediction,
-  useUpdatePeriod
-} from '../../hooks/usePeriods';
-import type { Period, PeriodFormValues, PeriodPayload, PredictionFormValues } from '../../types/finance';
+import { useCreatePeriod, useDeletePeriod, usePeriod, useUpdatePeriod } from '../../hooks/usePeriods';
+import type { Period, PeriodFormValues, PeriodPayload } from '../../types/finance';
 import { buildNewPeriodValues, fromLocalInputValue, toLocalInputValue } from '../../utils/dateTime';
 import { describeRequestError } from '../../utils/describeRequestError';
 import styles from './PeriodEditorPage.module.css';
@@ -46,13 +39,11 @@ export function PeriodEditorPage() {
   });
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
-  const [showPredictionSaved, setShowPredictionSaved] = useState(false);
 
   const isCreating = periodId === undefined;
   const periodQuery = usePeriod(periodId ?? '');
   const createMutation = useCreatePeriod();
   const updateMutation = useUpdatePeriod(periodId ?? '');
-  const predictionMutation = useSavePrediction(periodId ?? '');
   const deleteMutation = useDeletePeriod();
 
   const period = periodQuery.data;
@@ -77,15 +68,6 @@ export function PeriodEditorPage() {
     updateMutation.mutate(payload, {
       onSuccess: () => {
         setShowSaved(true);
-      }
-    });
-  }
-
-  function handleSavePrediction(values: PredictionFormValues) {
-    setShowPredictionSaved(false);
-    predictionMutation.mutate(values, {
-      onSuccess: () => {
-        setShowPredictionSaved(true);
       }
     });
   }
@@ -139,7 +121,7 @@ export function PeriodEditorPage() {
         </Notice>
       )}
 
-      {period !== undefined && <RemainingBox period={period} showSetLink={false} />}
+      {period !== undefined && <RemainingBox period={period} />}
 
       <Panel id="period-details" title="Period details">
         {(isCreating || period !== undefined) && (
@@ -165,21 +147,6 @@ export function PeriodEditorPage() {
           </Notice>
         )}
       </Panel>
-
-      {period !== undefined && (
-        <PredictionPanel
-          period={period}
-          disabled={isClosed}
-          isSaving={predictionMutation.isPending}
-          errorMessage={
-            predictionMutation.isError
-              ? describeRequestError(predictionMutation.error, 'Could not save the expected amount. Try again.')
-              : null
-          }
-          saved={showPredictionSaved}
-          onSubmit={handleSavePrediction}
-        />
-      )}
 
       {period !== undefined && <AccountsPanel period={period} disabled={isClosed} />}
 
