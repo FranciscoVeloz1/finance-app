@@ -80,12 +80,30 @@
   background: var(--box);
 }
 
-.segment + .segment {
+.segment:nth-child(even) {
   border-left: var(--line);
+}
+
+.segment:nth-child(n + 3) {
+  border-top: var(--line);
 }
 
 .planSegment {
   background: var(--plan);
+}
+
+.actualSegment {
+  background: var(--actual);
+}
+
+.overSegment {
+  background-color: var(--box);
+  background-image: var(--hatch);
+  color: var(--alert);
+}
+
+.overSegment .segmentLabel {
+  color: var(--alert);
 }
 
 .segmentLabel {

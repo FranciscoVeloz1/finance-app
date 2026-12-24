@@ -176,6 +176,7 @@ export const purchaseGroupSchema = z.object({
   accountId: z.string(),
   accountName: z.string(),
   accountLimit: z.string(),
+  categories: z.array(accountCategorySchema),
   purchases: purchasesSchema
 });
 
