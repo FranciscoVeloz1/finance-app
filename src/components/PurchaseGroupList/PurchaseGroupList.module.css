@@ -79,7 +79,6 @@
 }
 
 .itemHead,
-.categoryHead,
 .costHead {
   padding: var(--space-1) var(--space-4);
   background: var(--head);
@@ -95,8 +94,54 @@
   text-align: right;
 }
 
+.categoryHeadCell {
+  padding: 0;
+  border-bottom: var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+
+.categoryHeader {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) 0;
+  background: var(--ground);
+}
+
+.categoryName {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.categoryFigures {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 0 calc(var(--space-3) * -1);
+  border-top: var(--hair);
+}
+
+.categoryFigure {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--box);
+}
+
+.categoryFigure + .categoryFigure {
+  border-left: var(--line);
+}
+
+.categoryFigureValue {
+  overflow-wrap: anywhere;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-align: right;
+}
+
 .itemCell,
-.categoryCell,
 .costCell {
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--hair);
@@ -104,7 +149,6 @@
 }
 
 .table tbody tr:last-child .itemCell,
-.table tbody tr:last-child .categoryCell,
 .table tbody tr:last-child .costCell {
   border-bottom: 0;
 }
@@ -132,18 +176,6 @@
 
 .comment {
   overflow-wrap: anywhere;
-}
-
-.categoryHead,
-.categoryCell {
-  display: none;
-}
-
-.categoryCell {
-  padding-top: calc(var(--space-3) + 3px);
-  color: var(--ink-2);
-  font-size: var(--text-caption);
-  font-weight: 500;
 }
 
 .costCell {
@@ -184,9 +216,25 @@
   border-bottom: 0;
 }
 
+.rowActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rowActions button {
+  min-width: var(--touch);
+  padding: 0;
+  text-decoration: none;
+}
+
+.icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 /* The newest row is marked with heavy ink rules and the New tag, never a role tint. */
 .newRow .itemCell,
-.newRow .categoryCell,
 .newRow .costCell,
 .newRow .editCell {
   box-shadow:
@@ -218,19 +266,4 @@
   border: 1.5px dashed var(--ink-3);
   border-radius: var(--radius);
   color: var(--ink-2);
-}
-
-@media (min-width: 30rem) {
-  .categoryHead,
-  .categoryCell {
-    display: table-cell;
-  }
-
-  .categoryHead {
-    width: 34%;
-  }
-
-  .metaCategory {
-    display: none;
-  }
 }
