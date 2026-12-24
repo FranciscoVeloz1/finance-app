@@ -19,7 +19,7 @@ export const periodSchema = z.object({
   periodBudget: z.string(),
   archived: z.boolean(),
   archivedAt: z.string().nullable(),
-  prediction: predictionSchema.nullable(),
+  prediction: predictionSchema,
   allocation: allocationSchema,
   createdAt: z.string(),
   updatedAt: z.string()
@@ -50,10 +50,6 @@ export const periodFormSchema = z
       path: ['reportPeriodEnd']
     }
   );
-
-export const predictionFormSchema = z.object({
-  expectedExpenditure: z.string().trim().regex(amountPattern, 'Enter an amount such as 3000 or 3000.50.')
-});
 
 export const accountCategorySchema = z.object({
   categoryId: z.string(),
@@ -124,7 +120,6 @@ export type Prediction = z.infer<typeof predictionSchema>;
 export type Period = z.infer<typeof periodSchema>;
 export type PeriodPayload = z.infer<typeof periodPayloadSchema>;
 export type PeriodFormValues = z.infer<typeof periodFormSchema>;
-export type PredictionFormValues = z.infer<typeof predictionFormSchema>;
 export const purchaseSchema = z.object({
   id: z.string(),
   accountId: z.string(),

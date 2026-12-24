@@ -4,10 +4,9 @@ import {
   deletePeriod,
   getPeriod,
   listPeriods,
-  savePrediction,
   updatePeriod
 } from '../api/periods';
-import type { PeriodPayload, PredictionFormValues } from '../types/finance';
+import type { PeriodPayload } from '../types/finance';
 
 export const periodKeys = {
   all: ['periods'] as const,
@@ -54,19 +53,6 @@ export function useUpdatePeriod(periodId: string) {
   return useMutation({
     mutationFn: (payload: PeriodPayload) => {
       return updatePeriod(periodId, payload);
-    },
-    onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: periodKeys.all });
-    }
-  });
-}
-
-export function useSavePrediction(periodId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: PredictionFormValues) => {
-      return savePrediction(periodId, values);
     },
     onSuccess: () => {
       return queryClient.invalidateQueries({ queryKey: periodKeys.all });

@@ -24,7 +24,7 @@ The spreadsheet the owner already trusts, rebuilt for a phone: per-account secti
 - Each period has accounts (for example Debito and Credito), each with a balance. The account limit is the sum of the limits on the categories assigned to that account.
 - The owner keeps a personal category catalog (for example Mandado, Servicios mensuales). Each account is assigned its own subset of those categories, each with its own limit.
 - A purchase belongs to one account and one category assigned to that account, and may carry a comment.
-- The spreadsheet shows a summary block (expected spending, real spending, savings) and one table per account with item, cost, and observations, in color-coded sections. Home shows what remains (budget minus spent), total spent, and expected minus spent. Inside each account, purchases are grouped by category, and each category header shows that category’s limit, spent, and limit minus spent.
+- The spreadsheet shows a summary block (expected spending, real spending, savings) and one table per account with item, cost, and observations, in color-coded sections. Expected spending is the sum of the account limits. Home shows what remains (budget minus spent), total spent, and expected minus spent. Inside each account, purchases are grouped by category, and each category header shows that category’s limit, spent, and limit minus spent.
 - Amounts have exactly two decimals. Overspending shows as a negative remaining amount.
 - The app talks to `personal-api`, which lives in its own repository.
 
@@ -32,7 +32,7 @@ The spreadsheet the owner already trusts, rebuilt for a phone: per-account secti
 
 - Sign in with an existing account; sessions survive a reload in the same tab.
 - Periods: create, edit, delete while open; archived periods reject every change.
-- One expected-spending figure per period; "what remains" is the budget minus all purchases in the period. Home also shows total spent and expected minus spent.
+- Expected spending is the sum of the period’s account limits. "What remains" is the budget minus all purchases in the period. Home also shows total spent and expected minus spent.
 - Accounts may add up to more than the budget; the product warns and still saves.
 - Categories are unique per owner and cannot be deleted while purchases or templates use them.
 - Creating or editing an account assigns catalog categories and a limit for each. A category cannot leave an account while that account still has purchases in it.

@@ -6,8 +6,7 @@ import {
   periodsSchema,
   type CurrentPeriodPurchases,
   type Period,
-  type PeriodPayload,
-  type PredictionFormValues
+  type PeriodPayload
 } from '../types/finance';
 
 const PERIODS_PATH = '/api/v1/finance/periods';
@@ -31,14 +30,6 @@ export function createPeriod(payload: PeriodPayload): Promise<Period> {
 export function updatePeriod(periodId: string, payload: PeriodPayload): Promise<Period> {
   return authorizedRequest(`${PERIODS_PATH}/${periodId}`, {
     method: 'PATCH',
-    body: payload,
-    schema: periodSchema
-  });
-}
-
-export function savePrediction(periodId: string, payload: PredictionFormValues): Promise<Period> {
-  return authorizedRequest(`${PERIODS_PATH}/${periodId}/prediction`, {
-    method: 'PUT',
     body: payload,
     schema: periodSchema
   });

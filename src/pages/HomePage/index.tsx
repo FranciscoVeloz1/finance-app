@@ -75,7 +75,7 @@ export function HomePage() {
         <p className={styles.range}>{formatPeriodRange(period.reportPeriodBegin, period.reportPeriodEnd)}</p>
       </header>
 
-      <RemainingBox period={period} showSetLink />
+      <RemainingBox period={period} />
 
       <section className={styles.byAccount} aria-labelledby="by-account-title">
         <h2 id="by-account-title" className={styles.sectionTitle}>
